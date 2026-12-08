@@ -1,0 +1,2548 @@
+{
+  "run_id": "run-1796708693-c6e859",
+  "run_name": "E2E-RampDown-Bulk",
+  "status": "COMPLETED",
+  "started_at": 1796708693533,
+  "ended_at": 1796708697650,
+  "profile_order": [
+    {
+      "stream_id": "p5_profile_5",
+      "profile_name": "E2E RampDown Test"
+    }
+  ],
+  "config": {
+    "name": "E2E-RampDown-Bulk",
+    "profiles": [
+      {
+        "name": "E2E RampDown Test",
+        "allow_mismatch_negative_test": false,
+        "network": {
+          "client_interface": "enp6s18",
+          "server_interface": "enp6s18",
+          "client_cidr": "172.20.0.0/16",
+          "server_cidr": "172.21.0.0/20",
+          "server_ports": [
+            443
+          ],
+          "tuple_distribution": "round_robin",
+          "auto_cleanup_routes": true
+        },
+        "load": {
+          "mode": "bulk",
+          "worker_threads": 4,
+          "target_cps": 25000,
+          "max_concurrent": 16,
+          "ramp_up_sec": 1,
+          "ramp_down_sec": 2,
+          "stop_condition": {
+            "type": "duration",
+            "duration_sec": 3,
+            "total_connections": 1000000,
+            "total_bytes": 0
+          },
+          "close_mode": "graceful_fin",
+          "payload_direction": "bidirectional",
+          "io_chunk_bytes": 4096,
+          "payload_bytes": 0,
+          "request_bytes": 64,
+          "response_bytes": 64,
+          "requests_per_conn": 4,
+          "think_time_ms": 500
+        },
+        "tls": {
+          "shared": {
+            "seclevel": 2,
+            "min_version": "TLSv1.2",
+            "max_version": "TLSv1.3",
+            "cipher_list": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305",
+            "ciphersuites": "TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256",
+            "groups": "X25519:secp256r1:secp384r1",
+            "sigalgs": "ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256",
+            "client_sigalgs": "",
+            "server_cipher_preference": true,
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ],
+            "alpn_enforce": false,
+            "resumption": {
+              "mode": "none",
+              "reuse_count": 0,
+              "ticket_lifetime_sec": 300,
+              "num_tickets": 2
+            },
+            "mtls_verify": "none",
+            "verify_hostname": false,
+            "verify_depth": 4,
+            "ocsp_stapling": {
+              "server_staple": false,
+              "client_require": false
+            },
+            "extended_master_secret": true,
+            "encrypt_then_mac": true,
+            "middlebox_compat": true,
+            "allow_renegotiation": false,
+            "key_update_bytes": 0,
+            "early_data": false,
+            "max_send_fragment": 16384,
+            "ssl_conf_cmds": []
+          },
+          "client_overrides": {
+            "seclevel": 2,
+            "min_version": "TLSv1.2",
+            "max_version": "TLSv1.3",
+            "cipher_list": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305",
+            "ciphersuites": "TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256",
+            "groups": "X25519:secp256r1:secp384r1",
+            "sigalgs": "ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256",
+            "client_sigalgs": "",
+            "server_cipher_preference": true,
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ],
+            "alpn_enforce": false,
+            "resumption": {
+              "mode": "none",
+              "reuse_count": 0,
+              "ticket_lifetime_sec": 300,
+              "num_tickets": 2
+            },
+            "mtls_verify": "none",
+            "verify_hostname": false,
+            "verify_depth": 4,
+            "ocsp_stapling": {
+              "server_staple": false,
+              "client_require": false
+            },
+            "extended_master_secret": true,
+            "encrypt_then_mac": true,
+            "middlebox_compat": true,
+            "allow_renegotiation": false,
+            "key_update_bytes": 0,
+            "early_data": false,
+            "max_send_fragment": 16384,
+            "ssl_conf_cmds": []
+          },
+          "server_overrides": null,
+          "sni": {
+            "mode": "fixed",
+            "value": "tls.lab.local",
+            "list": []
+          },
+          "pki": {
+            "mode": "auto_ephemeral",
+            "key_type": "ECDSA-P256",
+            "ca_pem": "",
+            "server_cert_pem": "",
+            "server_key_pem": "",
+            "client_cert_pem": "",
+            "client_key_pem": ""
+          }
+        },
+        "stream_id": "p5_profile_5",
+        "profile_name": "E2E RampDown Test",
+        "enabled": true
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "run_name": "E2E-RampDown-Bulk",
+    "profile_count": 1,
+    "scale_estimate": {
+      "client_ips": 65536,
+      "server_ips": 4096,
+      "server_ports": 1,
+      "ip_pair_space": 268435456,
+      "ephemeral_ports_per_tuple": 28232,
+      "total_tuple_space": 7578469793792,
+      "estimated_ram_mb": 64.19,
+      "warnings": [],
+      "errors": []
+    },
+    "interface_resolution": {
+      "client": {
+        "requested_interface": "enp6s18",
+        "resolved_interface": "enp6s18",
+        "auto_mapped": false,
+        "operstate": "UP",
+        "ipv4_addrs": [
+          "10.204.138.16"
+        ],
+        "ipv4_cidrs": [
+          "10.204.138.16/21"
+        ]
+      },
+      "server": {
+        "requested_interface": "enp6s18",
+        "resolved_interface": "enp6s18",
+        "auto_mapped": false,
+        "operstate": "UP",
+        "ipv4_addrs": [
+          "10.204.138.54"
+        ],
+        "ipv4_cidrs": [
+          "10.204.138.54/21"
+        ]
+      }
+    },
+    "biopair": {
+      "ran": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    "conflicts": null
+  },
+  "timeseries": [
+    {
+      "ts_ms": 1796708693561,
+      "elapsed_sec": 0.03,
+      "run_id": "run-1796708693-c6e859",
+      "run_name": "E2E-RampDown-Bulk",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 0,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 0,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {},
+          "recent_openssl_errors": []
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E RampDown Test",
+          "engine_state": "RUNNING",
+          "server_state": "RUNNING",
+          "elapsed_sec": 0.03,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 0,
+          "failed_total": 0,
+          "resumed_total": 0,
+          "bytes_tx": 0,
+          "bytes_rx": 0,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 0.0,
+          "p95_us": 0.0,
+          "p99_us": 0.0,
+          "errors_total": 0,
+          "latency_us": {
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "tls_breakdown": {}
+        }
+      ],
+      "client": {
+        "ts_ms": 1796708695583,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {},
+        "latency_us": {},
+        "tls_breakdown": {
+          "by_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {},
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 0,
+            "stats": {},
+            "latency_us": {},
+            "tls_breakdown": {},
+            "errors": {}
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.83,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6147.35,
+          "mem_free_mb": 996.87,
+          "mem_used_mb": 1767.35,
+          "mem_used_pct": 22.33,
+          "engine_pid": 648064,
+          "engine_pids": [
+            648064
+          ],
+          "open_fds": 23,
+          "engine_rss_mb": 12.1,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43207805805,
+            "tx_bytes": 17337185913,
+            "rx_packets": 86181065,
+            "tx_packets": 33130861,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387719,
+            "tx_drop": 0,
+            "rx_bps": 1528906.76,
+            "tx_bps": 2191429.17,
+            "rx_pps": 173.01,
+            "tx_pps": 180.78
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796708695581,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {},
+        "latency_us": {},
+        "tls_breakdown": {
+          "by_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {},
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 0,
+            "stats": {},
+            "latency_us": {},
+            "tls_breakdown": {},
+            "errors": {}
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.9,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6693.36,
+          "mem_free_mb": 1074.27,
+          "mem_used_mb": 1221.34,
+          "mem_used_pct": 15.43,
+          "engine_pid": 864577,
+          "engine_pids": [
+            864577
+          ],
+          "open_fds": 27,
+          "engine_rss_mb": 12.14,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 30851397506,
+            "tx_bytes": 30738770398,
+            "rx_packets": 94287731,
+            "tx_packets": 30371418,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387717,
+            "tx_drop": 0,
+            "rx_bps": 1880496.88,
+            "tx_bps": 1806055.3,
+            "rx_pps": 206.97,
+            "tx_pps": 179.45
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796708694564,
+      "elapsed_sec": 1.03,
+      "run_id": "run-1796708693-c6e859",
+      "run_name": "E2E-RampDown-Bulk",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 16,
+        "server_active_conns": 16,
+        "attempted_cps": 15.9850380044279,
+        "succeeded_cps": 15.9850380044279,
+        "failed_cps": 0.0,
+        "completed_total": 16,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 16,
+        "bytes_tx": 726233088,
+        "bytes_rx": 314044416,
+        "tx_bps": 5804431755.88,
+        "rx_bps": 2510005962.42,
+        "latency_us": {
+          "min": 1989.0,
+          "p50": 3754.0,
+          "p95": 6346.0,
+          "p99": 6346.0,
+          "max": 6346.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {
+            "TLSv1.3": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_alpn": {
+            "h2": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "recent_openssl_errors": []
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E RampDown Test",
+          "engine_state": "RUNNING",
+          "server_state": "RUNNING",
+          "elapsed_sec": 1.000936,
+          "active_conns": 16,
+          "server_active_conns": 16,
+          "attempted_cps": 15.9850380044279,
+          "succeeded_cps": 15.9850380044279,
+          "failed_cps": 0.0,
+          "completed_total": 16,
+          "failed_total": 0,
+          "resumed_total": 0,
+          "bytes_tx": 726233088,
+          "bytes_rx": 314044416,
+          "tx_bps": 5804431755.88,
+          "rx_bps": 2510005962.42,
+          "p50_us": 3754.0,
+          "p95_us": 6346.0,
+          "p99_us": 6346.0,
+          "errors_total": 0,
+          "latency_us": {
+            "min": 1989.0,
+            "p50": 3754.0,
+            "p95": 6346.0,
+            "p99": 6346.0,
+            "max": 6346.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {
+              "h2": 16
+            },
+            "by_cipher": {
+              "TLS_AES_256_GCM_SHA384": 16
+            },
+            "by_version": {
+              "TLSv1.3": 16
+            }
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796708696582,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 16,
+          "attempted_cps": 15.9850380044279,
+          "attempts": 16,
+          "bytes_rx": 314044416,
+          "bytes_tx": 726233088,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 313750745.302397,
+          "rx_mbps": 2510.00596241918,
+          "succeeded_cps": 15.9850380044279,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 16,
+          "tx_bytes_per_sec": 725553969.484562,
+          "tx_mbps": 5804.4317558765,
+          "unique_4tuples": 16
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 6346,
+          "mean": 3874.5625,
+          "min": 1989,
+          "p50": 3754,
+          "p95": 6346,
+          "p99": 6346
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 1.000936,
+            "stats": {
+              "active_conns": 16,
+              "attempted_cps": 15.9850380044279,
+              "attempts": 16,
+              "bytes_rx": 314044416,
+              "bytes_tx": 726233088,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 313750745.302397,
+              "rx_mbps": 2510.00596241918,
+              "succeeded_cps": 15.9850380044279,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 16,
+              "tx_bytes_per_sec": 725553969.484562,
+              "tx_mbps": 5804.4317558765,
+              "unique_4tuples": 16
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 6346,
+              "mean": 3874.5625,
+              "min": 1989,
+              "p50": 3754,
+              "p95": 6346,
+              "p99": 6346
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 31.54,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6113.04,
+          "mem_free_mb": 962.55,
+          "mem_used_mb": 1801.67,
+          "mem_used_pct": 22.76,
+          "engine_pid": 648064,
+          "engine_pids": [
+            648064
+          ],
+          "open_fds": 23,
+          "engine_rss_mb": 12.14,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43536863606,
+            "tx_bytes": 18071505919,
+            "rx_packets": 86220412,
+            "tx_packets": 33172348,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387719,
+            "tx_drop": 0,
+            "rx_bps": 2559382306.29,
+            "tx_bps": 5711475688.46,
+            "rx_pps": 38254.68,
+            "tx_pps": 40335.27
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796708696564,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 16,
+          "attempted_cps": 15.9857886339045,
+          "attempts": 16,
+          "bytes_rx": 680423424,
+          "bytes_tx": 312012800,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 679819064.851347,
+          "rx_mbps": 5438.55251881078,
+          "succeeded_cps": 15.9857886339045,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 311735666.992044,
+          "tx_mbps": 2493.88533593635,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 10225,
+          "mean": 4309,
+          "min": 2317,
+          "p50": 3583,
+          "p95": 8601,
+          "p99": 9911
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 1.000889,
+            "stats": {
+              "active_conns": 16,
+              "attempted_cps": 15.9857886339045,
+              "attempts": 16,
+              "bytes_rx": 680423424,
+              "bytes_tx": 312012800,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 679819064.851347,
+              "rx_mbps": 5438.55251881078,
+              "succeeded_cps": 15.9857886339045,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 311735666.992044,
+              "tx_mbps": 2493.88533593635,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 10225,
+              "mean": 4309,
+              "min": 2317,
+              "p50": 3583,
+              "p95": 8601,
+              "p99": 9911
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 32.28,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6657.1,
+          "mem_free_mb": 1038.0,
+          "mem_used_mb": 1257.6,
+          "mem_used_pct": 15.89,
+          "engine_pid": 864577,
+          "engine_pids": [
+            864577
+          ],
+          "open_fds": 27,
+          "engine_rss_mb": 12.21,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 31585504844,
+            "tx_bytes": 31067855763,
+            "rx_packets": 94329218,
+            "tx_packets": 30410766,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387717,
+            "tx_drop": 0,
+            "rx_bps": 5709604679.18,
+            "tx_bps": 2559499466.35,
+            "rx_pps": 40333.74,
+            "tx_pps": 38254.2
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796708695568,
+      "elapsed_sec": 2.04,
+      "run_id": "run-1796708693-c6e859",
+      "run_name": "E2E-RampDown-Bulk",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 16,
+        "server_active_conns": 16,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 16,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 16,
+        "bytes_tx": 1454043136,
+        "bytes_rx": 627748864,
+        "tx_bps": 5816489399.92,
+        "rx_bps": 2507053319.08,
+        "latency_us": {
+          "min": 1989.0,
+          "p50": 3754.0,
+          "p95": 6346.0,
+          "p99": 6346.0,
+          "max": 6346.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {
+            "TLSv1.3": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_alpn": {
+            "h2": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "recent_openssl_errors": []
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E RampDown Test",
+          "engine_state": "RUNNING",
+          "server_state": "RUNNING",
+          "elapsed_sec": 2.001966,
+          "active_conns": 16,
+          "server_active_conns": 16,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 16,
+          "failed_total": 0,
+          "resumed_total": 0,
+          "bytes_tx": 1454043136,
+          "bytes_rx": 627748864,
+          "tx_bps": 5816489399.92,
+          "rx_bps": 2507053319.08,
+          "p50_us": 3754.0,
+          "p95_us": 6346.0,
+          "p99_us": 6346.0,
+          "errors_total": 0,
+          "latency_us": {
+            "min": 1989.0,
+            "p50": 3754.0,
+            "p95": 6346.0,
+            "p99": 6346.0,
+            "max": 6346.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {
+              "h2": 16
+            },
+            "by_cipher": {
+              "TLS_AES_256_GCM_SHA384": 16
+            },
+            "by_version": {
+              "TLSv1.3": 16
+            }
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796708697583,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 16,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 627748864,
+          "bytes_tx": 1454043136,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 313381664.885168,
+          "rx_mbps": 2507.05331908135,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 16,
+          "tx_bytes_per_sec": 727061174.989761,
+          "tx_mbps": 5816.48939991808,
+          "unique_4tuples": 16
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 6346,
+          "mean": 3874.5625,
+          "min": 1989,
+          "p50": 3754,
+          "p95": 6346,
+          "p99": 6346
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 2.001966,
+            "stats": {
+              "active_conns": 16,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 627748864,
+              "bytes_tx": 1454043136,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 313381664.885168,
+              "rx_mbps": 2507.05331908135,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 16,
+              "tx_bytes_per_sec": 727061174.989761,
+              "tx_mbps": 5816.48939991808,
+              "unique_4tuples": 16
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 6346,
+              "mean": 3874.5625,
+              "min": 1989,
+              "p50": 3754,
+              "p95": 6346,
+              "p99": 6346
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 30.65,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6121.03,
+          "mem_free_mb": 970.55,
+          "mem_used_mb": 1793.68,
+          "mem_used_pct": 22.66,
+          "engine_pid": 648064,
+          "engine_pids": [
+            648064
+          ],
+          "open_fds": 23,
+          "engine_rss_mb": 12.14,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43855597015,
+            "tx_bytes": 18807222056,
+            "rx_packets": 86255652,
+            "tx_packets": 33205772,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387720,
+            "tx_drop": 0,
+            "rx_bps": 2541225836.08,
+            "tx_bps": 5865782508.44,
+            "rx_pps": 35120.57,
+            "tx_pps": 33310.73
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796708697565,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 16,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 1406713856,
+          "bytes_tx": 625627136,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 725619959.157738,
+          "rx_mbps": 5804.95967326191,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 313324823.862751,
+          "tx_mbps": 2506.59859090201,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 10225,
+          "mean": 4309,
+          "min": 2317,
+          "p50": 3583,
+          "p95": 8601,
+          "p99": 9911
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 2.001813,
+            "stats": {
+              "active_conns": 16,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 1406713856,
+              "bytes_tx": 625627136,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 725619959.157738,
+              "rx_mbps": 5804.95967326191,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 313324823.862751,
+              "tx_mbps": 2506.59859090201,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 10225,
+              "mean": 4309,
+              "min": 2317,
+              "p50": 3583,
+              "p95": 8601,
+              "p99": 9911
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 32.08,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6658.69,
+          "mem_free_mb": 1039.59,
+          "mem_used_mb": 1256.01,
+          "mem_used_pct": 15.87,
+          "engine_pid": 864577,
+          "engine_pids": [
+            864577
+          ],
+          "open_fds": 27,
+          "engine_rss_mb": 12.21,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 32321159045,
+            "tx_bytes": 31386443111,
+            "rx_packets": 94362640,
+            "tx_packets": 30446000,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387718,
+            "tx_drop": 0,
+            "rx_bps": 5866588254.75,
+            "tx_bps": 2540624102.12,
+            "rx_pps": 33316.11,
+            "tx_pps": 35122.37
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796708696571,
+      "elapsed_sec": 3.04,
+      "run_id": "run-1796708693-c6e859",
+      "run_name": "E2E-RampDown-Bulk",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 11,
+        "server_active_conns": 16,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 16,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 16,
+        "bytes_tx": 2173370368,
+        "bytes_rx": 941522944,
+        "tx_bps": 5748932162.09,
+        "rx_bps": 2507712512.33,
+        "latency_us": {
+          "min": 1989.0,
+          "p50": 3754.0,
+          "p95": 6346.0,
+          "p99": 6346.0,
+          "max": 6346.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {
+            "TLSv1.3": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_alpn": {
+            "h2": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "recent_openssl_errors": []
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E RampDown Test",
+          "engine_state": "RUNNING",
+          "server_state": "RUNNING",
+          "elapsed_sec": 3.002955,
+          "active_conns": 11,
+          "server_active_conns": 16,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 16,
+          "failed_total": 0,
+          "resumed_total": 0,
+          "bytes_tx": 2173370368,
+          "bytes_rx": 941522944,
+          "tx_bps": 5748932162.09,
+          "rx_bps": 2507712512.33,
+          "p50_us": 3754.0,
+          "p95_us": 6346.0,
+          "p99_us": 6346.0,
+          "errors_total": 0,
+          "latency_us": {
+            "min": 1989.0,
+            "p50": 3754.0,
+            "p95": 6346.0,
+            "p99": 6346.0,
+            "max": 6346.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {
+              "h2": 16
+            },
+            "by_cipher": {
+              "TLS_AES_256_GCM_SHA384": 16
+            },
+            "by_version": {
+              "TLSv1.3": 16
+            }
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796708698584,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 11,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 941522944,
+          "bytes_tx": 2173370368,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 313464064.040664,
+          "rx_mbps": 2507.71251232531,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 16,
+          "tx_bytes_per_sec": 718616520.261461,
+          "tx_mbps": 5748.93216209169,
+          "unique_4tuples": 16
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 6346,
+          "mean": 3874.5625,
+          "min": 1989,
+          "p50": 3754,
+          "p95": 6346,
+          "p99": 6346
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 3.002955,
+            "stats": {
+              "active_conns": 11,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 941522944,
+              "bytes_tx": 2173370368,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 313464064.040664,
+              "rx_mbps": 2507.71251232531,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 16,
+              "tx_bytes_per_sec": 718616520.261461,
+              "tx_mbps": 5748.93216209169,
+              "unique_4tuples": 16
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 6346,
+              "mean": 3874.5625,
+              "min": 1989,
+              "p50": 3754,
+              "p95": 6346,
+              "p99": 6346
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 29.04,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6157.85,
+          "mem_free_mb": 1007.37,
+          "mem_used_mb": 1756.86,
+          "mem_used_pct": 22.2,
+          "engine_pid": 648064,
+          "engine_pids": [
+            648064
+          ],
+          "open_fds": 3,
+          "engine_rss_mb": 12.24,
+          "engine_threads": 1,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 44164462009,
+            "tx_bytes": 19520464665,
+            "rx_packets": 86288175,
+            "tx_packets": 33237835,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387720,
+            "tx_drop": 0,
+            "rx_bps": 2462144081.37,
+            "tx_bps": 5685675302.93,
+            "rx_pps": 32407.49,
+            "tx_pps": 31949.12
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796708698566,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 16,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 2128412672,
+          "bytes_tx": 940335104,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 720977838.161838,
+          "rx_mbps": 5767.82270529471,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 314393574.425574,
+          "tx_mbps": 2515.1485954046,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 10225,
+          "mean": 4309,
+          "min": 2317,
+          "p50": 3583,
+          "p95": 8601,
+          "p99": 9911
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 3.002813,
+            "stats": {
+              "active_conns": 16,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 2128412672,
+              "bytes_tx": 940335104,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 720977838.161838,
+              "rx_mbps": 5767.82270529471,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 314393574.425574,
+              "tx_mbps": 2515.1485954046,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 10225,
+              "mean": 4309,
+              "min": 2317,
+              "p50": 3583,
+              "p95": 8601,
+              "p99": 9911
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 31.56,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6693.72,
+          "mem_free_mb": 1074.62,
+          "mem_used_mb": 1220.98,
+          "mem_used_pct": 15.43,
+          "engine_pid": 864577,
+          "engine_pids": [
+            864577
+          ],
+          "open_fds": 11,
+          "engine_rss_mb": 12.21,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 33034674845,
+            "tx_bytes": 31695484273,
+            "rx_packets": 94394716,
+            "tx_packets": 30478532,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387718,
+            "tx_drop": 0,
+            "rx_bps": 5685603222.97,
+            "tx_bps": 2462573956.59,
+            "rx_pps": 31949.43,
+            "tx_pps": 32403.63
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796708697574,
+      "elapsed_sec": 4.04,
+      "run_id": "run-1796708693-c6e859",
+      "run_name": "E2E-RampDown-Bulk",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 16,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 16,
+        "bytes_tx": 2173370368,
+        "bytes_rx": 941522944,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 1989.0,
+          "p50": 3754.0,
+          "p95": 6346.0,
+          "p99": 6346.0,
+          "max": 6346.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {
+            "TLSv1.3": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_alpn": {
+            "h2": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "recent_openssl_errors": []
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E RampDown Test",
+          "engine_state": "STOPPED",
+          "server_state": "RUNNING",
+          "elapsed_sec": 3.103127,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 16,
+          "failed_total": 0,
+          "resumed_total": 0,
+          "bytes_tx": 2173370368,
+          "bytes_rx": 941522944,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 3754.0,
+          "p95_us": 6346.0,
+          "p99_us": 6346.0,
+          "errors_total": 0,
+          "latency_us": {
+            "min": 1989.0,
+            "p50": 3754.0,
+            "p95": 6346.0,
+            "p99": 6346.0,
+            "max": 6346.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {
+              "h2": 16
+            },
+            "by_cipher": {
+              "TLS_AES_256_GCM_SHA384": 16
+            },
+            "by_version": {
+              "TLSv1.3": 16
+            }
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796708698684,
+        "engine_state": "STOPPED",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 941522944,
+          "bytes_tx": 2173370368,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 16,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 16
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 6346,
+          "mean": 3874.5625,
+          "min": 1989,
+          "p50": 3754,
+          "p95": 6346,
+          "p99": 6346
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "STOPPED",
+            "exit_code": 0,
+            "elapsed_sec": 3.103127,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 941522944,
+              "bytes_tx": 2173370368,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 16,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 16
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 6346,
+              "mean": 3874.5625,
+              "min": 1989,
+              "p50": 3754,
+              "p95": 6346,
+              "p99": 6346
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.17,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6162.23,
+          "mem_free_mb": 1011.75,
+          "mem_used_mb": 1752.47,
+          "mem_used_pct": 22.14,
+          "engine_pid": null,
+          "engine_pids": [],
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 44164465421,
+            "tx_bytes": 19520525451,
+            "rx_packets": 86288213,
+            "tx_packets": 33237870,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387720,
+            "tx_drop": 0,
+            "rx_bps": 27216.93,
+            "tx_bps": 484879.25,
+            "rx_pps": 37.89,
+            "tx_pps": 34.9
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796708699567,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 2152386560,
+          "bytes_tx": 945975296,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 23948574.3569047,
+          "rx_mbps": 191.588594855238,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 5634236.61190122,
+          "tx_mbps": 45.0738928952098,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 10225,
+          "mean": 4309,
+          "min": 2317,
+          "p50": 3583,
+          "p95": 8601,
+          "p99": 9911
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 4.00387,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 2152386560,
+              "bytes_tx": 945975296,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 23948574.3569047,
+              "rx_mbps": 191.588594855238,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 5634236.61190122,
+              "tx_mbps": 45.0738928952098,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 10225,
+              "mean": 4309,
+              "min": 2317,
+              "p50": 3583,
+              "p95": 8601,
+              "p99": 9911
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.25,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6693.48,
+          "mem_free_mb": 1074.38,
+          "mem_used_mb": 1221.22,
+          "mem_used_pct": 15.43,
+          "engine_pid": 864577,
+          "engine_pids": [
+            864577
+          ],
+          "open_fds": 11,
+          "engine_rss_mb": 12.21,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 33034678257,
+            "tx_bytes": 31695555089,
+            "rx_packets": 94394754,
+            "tx_packets": 30478567,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387718,
+            "tx_drop": 0,
+            "rx_bps": 27212.3,
+            "tx_bps": 564790.7,
+            "rx_pps": 37.88,
+            "tx_pps": 34.89
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796708697642,
+      "elapsed_sec": 4.11,
+      "run_id": "run-1796708693-c6e859",
+      "run_name": "E2E-RampDown-Bulk",
+      "state": "IDLE",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 16,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 16,
+        "bytes_tx": 2173370368,
+        "bytes_rx": 941522944,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 1989.0,
+          "p50": 3754.0,
+          "p95": 6346.0,
+          "p99": 6346.0,
+          "max": 6346.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {
+            "TLSv1.3": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_alpn": {
+            "h2": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "recent_openssl_errors": []
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E RampDown Test",
+          "engine_state": "IDLE",
+          "server_state": "IDLE",
+          "elapsed_sec": 3.103127,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 16,
+          "failed_total": 0,
+          "resumed_total": 0,
+          "bytes_tx": 2173370368,
+          "bytes_rx": 941522944,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 3754.0,
+          "p95_us": 6346.0,
+          "p99_us": 6346.0,
+          "errors_total": 0,
+          "latency_us": {
+            "min": 1989.0,
+            "p50": 3754.0,
+            "p95": 6346.0,
+            "p99": 6346.0,
+            "max": 6346.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {
+              "h2": 16
+            },
+            "by_cipher": {
+              "TLS_AES_256_GCM_SHA384": 16
+            },
+            "by_version": {
+              "TLSv1.3": 16
+            }
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796708698684,
+        "engine_state": "IDLE",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 941522944,
+          "bytes_tx": 2173370368,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 16,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 16
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 6346,
+          "mean": 3874.5625,
+          "min": 1989,
+          "p50": 3754,
+          "p95": 6346,
+          "p99": 6346
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "IDLE",
+            "exit_code": 0,
+            "elapsed_sec": 3.103127,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 941522944,
+              "bytes_tx": 2173370368,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 16,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 16
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 6346,
+              "mean": 3874.5625,
+              "min": 1989,
+              "p50": 3754,
+              "p95": 6346,
+              "p99": 6346
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.0,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6162.24,
+          "mem_free_mb": 1011.76,
+          "mem_used_mb": 1752.46,
+          "mem_used_pct": 22.14,
+          "engine_pid": null,
+          "engine_pids": [],
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 44164466034,
+            "tx_bytes": 19520528579,
+            "rx_packets": 86288219,
+            "tx_packets": 33237876,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387720,
+            "tx_drop": 0,
+            "rx_bps": 2102652.22,
+            "tx_bps": 10729357.5,
+            "rx_pps": 2572.58,
+            "tx_pps": 2572.58
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796708699667,
+        "engine_state": "IDLE",
+        "active_run_id": "run-1796708693-c6e859",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 16,
+          "bytes_rx": 2152386560,
+          "bytes_tx": 945975296,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 16,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 16,
+          "max": 10225,
+          "mean": 4309,
+          "min": 2317,
+          "p50": 3583,
+          "p95": 8601,
+          "p99": 9911
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 16
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 16
+          },
+          "by_version": {
+            "TLSv1.3": 16
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E RampDown Test",
+            "engine_state": "IDLE",
+            "exit_code": 0,
+            "elapsed_sec": 4.10412,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 0,
+              "attempts": 16,
+              "bytes_rx": 2152386560,
+              "bytes_tx": 945975296,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 0,
+              "tls_handshakes_ok": 16,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 16,
+              "max": 10225,
+              "mean": 4309,
+              "min": 2317,
+              "p50": 3583,
+              "p95": 8601,
+              "p99": 9911
+            },
+            "tls_breakdown": {
+              "by_alpn": {
+                "h2": 16
+              },
+              "by_cipher": {
+                "TLS_AES_256_GCM_SHA384": 16
+              },
+              "by_version": {
+                "TLSv1.3": 16
+              }
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 0
+              },
+              "samples": []
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 1.23,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6696.15,
+          "mem_free_mb": 1077.05,
+          "mem_used_mb": 1218.55,
+          "mem_used_pct": 15.4,
+          "engine_pid": null,
+          "engine_pids": [],
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 33034678870,
+            "tx_bytes": 31695558322,
+            "rx_packets": 94394760,
+            "tx_packets": 30478573,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387718,
+            "tx_drop": 0,
+            "rx_bps": 72860.18,
+            "tx_bps": 384269.1,
+            "rx_pps": 89.14,
+            "tx_pps": 89.14
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "active_conns": 0,
+    "server_active_conns": 0,
+    "attempted_cps": 0.0,
+    "succeeded_cps": 0.0,
+    "failed_cps": 0.0,
+    "completed_total": 16,
+    "failed_total": 0,
+    "resumed_total": 0,
+    "resumption_hit_pct": 0.0,
+    "unique_4tuples": 16,
+    "bytes_tx": 2173370368,
+    "bytes_rx": 941522944,
+    "tx_bps": 0.0,
+    "rx_bps": 0.0,
+    "latency_us": {
+      "min": 1989.0,
+      "p50": 3754.0,
+      "p95": 6346.0,
+      "p99": 6346.0,
+      "max": 6346.0
+    },
+    "tls_breakdown": {
+      "by_tls_version": {
+        "TLSv1.3": 16
+      },
+      "by_cipher": {
+        "TLS_AES_256_GCM_SHA384": 16
+      },
+      "by_alpn": {
+        "h2": 16
+      }
+    },
+    "errors": {
+      "by_category": {
+        "cert_verify": 0,
+        "eof_unexpected": 0,
+        "other": 0,
+        "socket_fd": 0,
+        "tcp_refused": 0,
+        "tcp_reset": 0,
+        "tcp_timeout": 0,
+        "tls_alert": 0,
+        "tls_version_cipher": 0
+      },
+      "recent_openssl_errors": []
+    }
+  }
+}

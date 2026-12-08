@@ -1,0 +1,2265 @@
+{
+  "run_id": "run-1796707585-acd74f",
+  "run_name": "E2E-Neg-Mismatch",
+  "status": "COMPLETED",
+  "started_at": 1796707585427,
+  "ended_at": 1796707588539,
+  "profile_order": [
+    {
+      "stream_id": "p5_profile_5",
+      "profile_name": "E2E Asym Test 2"
+    }
+  ],
+  "config": {
+    "name": "E2E-Neg-Mismatch",
+    "profiles": [
+      {
+        "name": "E2E Asym Test 2",
+        "allow_mismatch_negative_test": true,
+        "network": {
+          "client_interface": "enp6s18",
+          "server_interface": "enp6s18",
+          "client_cidr": "172.20.0.0/16",
+          "server_cidr": "172.21.0.0/20",
+          "server_ports": [
+            443
+          ],
+          "tuple_distribution": "round_robin",
+          "auto_cleanup_routes": true
+        },
+        "load": {
+          "mode": "cps",
+          "worker_threads": 4,
+          "target_cps": 50,
+          "max_concurrent": 32,
+          "ramp_up_sec": 5,
+          "stop_condition": {
+            "type": "duration",
+            "duration_sec": 3,
+            "total_connections": 1000000,
+            "total_bytes": 0
+          },
+          "close_mode": "graceful_fin",
+          "payload_direction": "bidirectional",
+          "io_chunk_bytes": 16384,
+          "payload_bytes": 0,
+          "request_bytes": 64,
+          "response_bytes": 64,
+          "requests_per_conn": 1,
+          "think_time_ms": 0
+        },
+        "tls": {
+          "shared": {
+            "seclevel": 2,
+            "min_version": "TLSv1.2",
+            "max_version": "TLSv1.3",
+            "cipher_list": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305",
+            "ciphersuites": "TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256",
+            "groups": "X25519:secp256r1:secp384r1",
+            "sigalgs": "ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256",
+            "client_sigalgs": "",
+            "server_cipher_preference": true,
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ],
+            "alpn_enforce": false,
+            "resumption": {
+              "mode": "none",
+              "reuse_count": 0,
+              "ticket_lifetime_sec": 300,
+              "num_tickets": 2
+            },
+            "mtls_verify": "none",
+            "verify_hostname": false,
+            "verify_depth": 4,
+            "ocsp_stapling": {
+              "server_staple": false,
+              "client_require": false
+            },
+            "extended_master_secret": true,
+            "encrypt_then_mac": true,
+            "middlebox_compat": true,
+            "allow_renegotiation": false,
+            "key_update_bytes": 0,
+            "early_data": false,
+            "max_send_fragment": 16384,
+            "ssl_conf_cmds": []
+          },
+          "client_overrides": {
+            "seclevel": 2,
+            "min_version": "TLSv1.2",
+            "max_version": "TLSv1.2",
+            "cipher_list": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305",
+            "ciphersuites": "TLS_CHACHA20_POLY1305_SHA256:TLS_AES_256_GCM_SHA384",
+            "groups": "X25519:secp256r1:secp384r1",
+            "sigalgs": "ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256",
+            "client_sigalgs": "",
+            "server_cipher_preference": true,
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ],
+            "alpn_enforce": false,
+            "resumption": {
+              "mode": "none",
+              "reuse_count": 0,
+              "ticket_lifetime_sec": 300,
+              "num_tickets": 2
+            },
+            "mtls_verify": "none",
+            "verify_hostname": false,
+            "verify_depth": 4,
+            "ocsp_stapling": {
+              "server_staple": false,
+              "client_require": false
+            },
+            "extended_master_secret": true,
+            "encrypt_then_mac": true,
+            "middlebox_compat": true,
+            "allow_renegotiation": false,
+            "key_update_bytes": 0,
+            "early_data": false,
+            "max_send_fragment": 16384,
+            "ssl_conf_cmds": []
+          },
+          "server_overrides": {
+            "seclevel": 2,
+            "min_version": "TLSv1.3",
+            "max_version": "TLSv1.3",
+            "cipher_list": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305",
+            "ciphersuites": "TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "groups": "X25519:secp256r1:secp384r1",
+            "sigalgs": "ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256",
+            "client_sigalgs": "",
+            "server_cipher_preference": false,
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ],
+            "alpn_enforce": false,
+            "resumption": {
+              "mode": "none",
+              "reuse_count": 0,
+              "ticket_lifetime_sec": 300,
+              "num_tickets": 2
+            },
+            "mtls_verify": "required",
+            "verify_hostname": false,
+            "verify_depth": 4,
+            "ocsp_stapling": {
+              "server_staple": false,
+              "client_require": false
+            },
+            "extended_master_secret": true,
+            "encrypt_then_mac": true,
+            "middlebox_compat": true,
+            "allow_renegotiation": false,
+            "key_update_bytes": 0,
+            "early_data": false,
+            "max_send_fragment": 16384,
+            "ssl_conf_cmds": []
+          },
+          "sni": {
+            "mode": "fixed",
+            "value": "tls.lab.local",
+            "list": []
+          },
+          "pki": {
+            "mode": "auto_ephemeral",
+            "key_type": "ECDSA-P256",
+            "ca_pem": "",
+            "server_cert_pem": "",
+            "server_key_pem": "",
+            "client_cert_pem": "",
+            "client_key_pem": ""
+          }
+        },
+        "stream_id": "p5_profile_5",
+        "profile_name": "E2E Asym Test 2",
+        "enabled": true
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "[E2E Asym Test 2] [Negative Test Override] Client TLS version range (TLSv1.2..TLSv1.2) is disjoint from Server (TLSv1.3..TLSv1.3).",
+      "[E2E Asym Test 2] [Client VM] [negative_test_mismatch] client handshake failed: error:0A000102:SSL routines::unsupported protocol",
+      "[E2E Asym Test 2] [Server VM] [negative_test_mismatch] client handshake failed: error:0A000102:SSL routines::unsupported protocol",
+      "[E2E Asym Test 2] [negative_test_mismatch] client handshake failed: error:0A000102:SSL routines::unsupported protocol"
+    ],
+    "run_name": "E2E-Neg-Mismatch",
+    "profile_count": 1,
+    "scale_estimate": {
+      "client_ips": 65536,
+      "server_ips": 4096,
+      "server_ports": 1,
+      "ip_pair_space": 268435456,
+      "ephemeral_ports_per_tuple": 28232,
+      "total_tuple_space": 7578469793792,
+      "estimated_ram_mb": 64.27,
+      "warnings": [],
+      "errors": []
+    },
+    "interface_resolution": {
+      "client": {
+        "requested_interface": "enp6s18",
+        "resolved_interface": "enp6s18",
+        "auto_mapped": false,
+        "operstate": "UP",
+        "ipv4_addrs": [
+          "10.204.138.16"
+        ],
+        "ipv4_cidrs": [
+          "10.204.138.16/21"
+        ]
+      },
+      "server": {
+        "requested_interface": "enp6s18",
+        "resolved_interface": "enp6s18",
+        "auto_mapped": false,
+        "operstate": "UP",
+        "ipv4_addrs": [
+          "10.204.138.54"
+        ],
+        "ipv4_cidrs": [
+          "10.204.138.54/21"
+        ]
+      }
+    },
+    "biopair": {
+      "ran": true,
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "[negative_test_mismatch] client handshake failed: error:0A000102:SSL routines::unsupported protocol"
+      ]
+    },
+    "conflicts": null
+  },
+  "timeseries": [
+    {
+      "ts_ms": 1796707585455,
+      "elapsed_sec": 0.03,
+      "run_id": "run-1796707585-acd74f",
+      "run_name": "E2E-Neg-Mismatch",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 0,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 0,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {},
+          "recent_openssl_errors": []
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E Asym Test 2",
+          "engine_state": "RUNNING",
+          "server_state": "RUNNING",
+          "elapsed_sec": 0.03,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 0,
+          "failed_total": 0,
+          "resumed_total": 0,
+          "bytes_tx": 0,
+          "bytes_rx": 0,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 0.0,
+          "p95_us": 0.0,
+          "p99_us": 0.0,
+          "errors_total": 0,
+          "latency_us": {
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "tls_breakdown": {}
+        }
+      ],
+      "client": {
+        "ts_ms": 1796707587473,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": null,
+        "stats": {},
+        "latency_us": {},
+        "tls_breakdown": {
+          "by_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {},
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 0,
+            "stats": {},
+            "latency_us": {},
+            "tls_breakdown": {},
+            "errors": {}
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 1.01,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6149.87,
+          "mem_free_mb": 999.69,
+          "mem_used_mb": 1764.83,
+          "mem_used_pct": 22.3,
+          "engine_pid": 646817,
+          "engine_pids": [
+            646817
+          ],
+          "open_fds": 7,
+          "engine_rss_mb": 10.92,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43203922323,
+            "tx_bytes": 17329417299,
+            "rx_packets": 86169735,
+            "tx_packets": 33124368,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387683,
+            "tx_drop": 0,
+            "rx_bps": 254573.84,
+            "tx_bps": 999304.77,
+            "rx_pps": 100.97,
+            "tx_pps": 93.49
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796707587471,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": null,
+        "stats": {},
+        "latency_us": {},
+        "tls_breakdown": {
+          "by_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {},
+          "samples": []
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 0,
+            "stats": {},
+            "latency_us": {},
+            "tls_breakdown": {},
+            "errors": {}
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.91,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6687.48,
+          "mem_free_mb": 1068.52,
+          "mem_used_mb": 1227.22,
+          "mem_used_pct": 15.51,
+          "engine_pid": 863339,
+          "engine_pids": [
+            863339
+          ],
+          "open_fds": 11,
+          "engine_rss_mb": 10.92,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 30847594840,
+            "tx_bytes": 30729726732,
+            "rx_packets": 94275308,
+            "tx_packets": 30365527,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387681,
+            "tx_drop": 0,
+            "rx_bps": 278642.28,
+            "tx_bps": 1319265.27,
+            "rx_pps": 119.49,
+            "tx_pps": 114.51
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796707586459,
+      "elapsed_sec": 1.03,
+      "run_id": "run-1796707585-acd74f",
+      "run_name": "E2E-Neg-Mismatch",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 3.99653101108238,
+        "succeeded_cps": 0.0,
+        "failed_cps": 3.99653101108238,
+        "completed_total": 0,
+        "failed_total": 4,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 4,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 8
+          },
+          "recent_openssl_errors": [
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol"
+          ]
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E Asym Test 2",
+          "engine_state": "RUNNING",
+          "server_state": "RUNNING",
+          "elapsed_sec": 1.000868,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 3.99653101108238,
+          "succeeded_cps": 0.0,
+          "failed_cps": 3.99653101108238,
+          "completed_total": 0,
+          "failed_total": 4,
+          "resumed_total": 0,
+          "bytes_tx": 0,
+          "bytes_rx": 0,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 0.0,
+          "p95_us": 0.0,
+          "p99_us": 0.0,
+          "errors_total": 8,
+          "latency_us": {
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {},
+            "by_cipher": {},
+            "by_version": {}
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796707588472,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 3.99653101108238,
+          "attempts": 4,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 3.99653101108238,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 4,
+          "tls_handshakes_err": 4,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 4,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 4
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 4
+          },
+          "samples": [
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 1.000868,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 3.99653101108238,
+              "attempts": 4,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 3.99653101108238,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 4,
+              "tls_handshakes_err": 4,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 4,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 4
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 4
+              },
+              "samples": [
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.24,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6150.11,
+          "mem_free_mb": 999.89,
+          "mem_used_mb": 1764.6,
+          "mem_used_pct": 22.3,
+          "engine_pid": 646817,
+          "engine_pids": [
+            646817
+          ],
+          "open_fds": 7,
+          "engine_rss_mb": 11.21,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43203924399,
+            "tx_bytes": 17329420799,
+            "rx_packets": 86169763,
+            "tx_packets": 33124393,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387683,
+            "tx_drop": 0,
+            "rx_bps": 16151.89,
+            "tx_bps": 27231.03,
+            "rx_pps": 27.23,
+            "tx_pps": 24.31
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796707588454,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 3.99633536047444,
+          "attempts": 4,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 3.99633536047444,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 4,
+          "tls_handshakes_err": 4,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 4
+          },
+          "samples": [
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 1.000917,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 3.99633536047444,
+              "attempts": 4,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 3.99633536047444,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 4,
+              "tls_handshakes_err": 4,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 4
+              },
+              "samples": [
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.16,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6687.48,
+          "mem_free_mb": 1068.52,
+          "mem_used_mb": 1227.22,
+          "mem_used_pct": 15.51,
+          "engine_pid": 863339,
+          "engine_pids": [
+            863339
+          ],
+          "open_fds": 11,
+          "engine_rss_mb": 11.18,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 30847597448,
+            "tx_bytes": 30729729705,
+            "rx_packets": 94275336,
+            "tx_packets": 30365552,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387681,
+            "tx_drop": 0,
+            "rx_bps": 20292.35,
+            "tx_bps": 23132.34,
+            "rx_pps": 27.23,
+            "tx_pps": 24.32
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796707587461,
+      "elapsed_sec": 2.03,
+      "run_id": "run-1796707585-acd74f",
+      "run_name": "E2E-Neg-Mismatch",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 15.9872581552503,
+        "succeeded_cps": 0.0,
+        "failed_cps": 15.9872581552503,
+        "completed_total": 0,
+        "failed_total": 20,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 20,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 36
+          },
+          "recent_openssl_errors": [
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol"
+          ]
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E Asym Test 2",
+          "engine_state": "RUNNING",
+          "server_state": "RUNNING",
+          "elapsed_sec": 2.001665,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 15.9872581552503,
+          "succeeded_cps": 0.0,
+          "failed_cps": 15.9872581552503,
+          "completed_total": 0,
+          "failed_total": 20,
+          "resumed_total": 0,
+          "bytes_tx": 0,
+          "bytes_rx": 0,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 0.0,
+          "p95_us": 0.0,
+          "p99_us": 0.0,
+          "errors_total": 36,
+          "latency_us": {
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {},
+            "by_cipher": {},
+            "by_version": {}
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796707589472,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 15.9872581552503,
+          "attempts": 20,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 15.9872581552503,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 20,
+          "tls_handshakes_err": 20,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 20,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 20
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 20
+          },
+          "samples": [
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 2.001665,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 15.9872581552503,
+              "attempts": 20,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 15.9872581552503,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 20,
+              "tls_handshakes_err": 20,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 20,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 20
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 20
+              },
+              "samples": [
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.17,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6149.89,
+          "mem_free_mb": 999.67,
+          "mem_used_mb": 1764.82,
+          "mem_used_pct": 22.3,
+          "engine_pid": 646817,
+          "engine_pids": [
+            646817
+          ],
+          "open_fds": 7,
+          "engine_rss_mb": 11.27,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43203930783,
+            "tx_bytes": 17329432072,
+            "rx_packets": 86169852,
+            "tx_packets": 33124481,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387683,
+            "tx_drop": 0,
+            "rx_bps": 50954.65,
+            "tx_bps": 89976.79,
+            "rx_pps": 88.8,
+            "tx_pps": 87.8
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796707589455,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 11.9902040033293,
+          "attempts": 16,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 11.9902040033293,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 16,
+          "tls_handshakes_err": 16,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 16
+          },
+          "samples": [
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 2.001734,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 11.9902040033293,
+              "attempts": 16,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 11.9902040033293,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 16,
+              "tls_handshakes_err": 16,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 16
+              },
+              "samples": [
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.0,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6687.48,
+          "mem_free_mb": 1068.52,
+          "mem_used_mb": 1227.22,
+          "mem_used_pct": 15.51,
+          "engine_pid": 863339,
+          "engine_pids": [
+            863339
+          ],
+          "open_fds": 11,
+          "engine_rss_mb": 11.25,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 30847606092,
+            "tx_bytes": 30729738640,
+            "rx_packets": 94275427,
+            "tx_packets": 30365638,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387681,
+            "tx_drop": 0,
+            "rx_bps": 68983.66,
+            "tx_bps": 71305.99,
+            "rx_pps": 90.78,
+            "tx_pps": 85.79
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796707588464,
+      "elapsed_sec": 3.04,
+      "run_id": "run-1796707585-acd74f",
+      "run_name": "E2E-Neg-Mismatch",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 0,
+        "failed_total": 44,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 44,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 88
+          },
+          "recent_openssl_errors": [
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol"
+          ]
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E Asym Test 2",
+          "engine_state": "STOPPED",
+          "server_state": "RUNNING",
+          "elapsed_sec": 3.002611,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 0,
+          "failed_total": 44,
+          "resumed_total": 0,
+          "bytes_tx": 0,
+          "bytes_rx": 0,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 0.0,
+          "p95_us": 0.0,
+          "p99_us": 0.0,
+          "errors_total": 88,
+          "latency_us": {
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {},
+            "by_cipher": {},
+            "by_version": {}
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796707590473,
+        "engine_state": "STOPPED",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 44,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 44,
+          "tls_handshakes_err": 44,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 44,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 44
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 44
+          },
+          "samples": [
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "STOPPED",
+            "exit_code": 0,
+            "elapsed_sec": 3.002611,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 0,
+              "attempts": 44,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 44,
+              "tls_handshakes_err": 44,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 44,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 44
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 44
+              },
+              "samples": [
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.17,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6149.89,
+          "mem_free_mb": 999.67,
+          "mem_used_mb": 1764.82,
+          "mem_used_pct": 22.3,
+          "engine_pid": null,
+          "engine_pids": [],
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43203939963,
+            "tx_bytes": 17329447912,
+            "rx_packets": 86169983,
+            "tx_packets": 33124609,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387683,
+            "tx_drop": 0,
+            "rx_bps": 73258.08,
+            "tx_bps": 126406.1,
+            "rx_pps": 130.68,
+            "tx_pps": 127.68
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796707590456,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 27.9763040704523,
+          "attempts": 44,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 27.9763040704523,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 44,
+          "tls_handshakes_err": 44,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 44
+          },
+          "samples": [
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "RUNNING",
+            "exit_code": null,
+            "elapsed_sec": 3.002581,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 27.9763040704523,
+              "attempts": 44,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 27.9763040704523,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 44,
+              "tls_handshakes_err": 44,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 44
+              },
+              "samples": [
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.0,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6688.07,
+          "mem_free_mb": 1069.12,
+          "mem_used_mb": 1226.62,
+          "mem_used_pct": 15.5,
+          "engine_pid": 863339,
+          "engine_pids": [
+            863339
+          ],
+          "open_fds": 11,
+          "engine_rss_mb": 11.34,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 30847618596,
+            "tx_bytes": 30729750978,
+            "rx_packets": 94275560,
+            "tx_packets": 30365764,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387681,
+            "tx_drop": 0,
+            "rx_bps": 99762.27,
+            "tx_bps": 98437.85,
+            "rx_pps": 132.64,
+            "tx_pps": 125.66
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796707588531,
+      "elapsed_sec": 3.1,
+      "run_id": "run-1796707585-acd74f",
+      "run_name": "E2E-Neg-Mismatch",
+      "state": "IDLE",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 0,
+        "failed_total": 44,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 44,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 88
+          },
+          "recent_openssl_errors": [
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol",
+            "[server] error:0A000102:SSL routines::unsupported protocol"
+          ]
+        }
+      },
+      "profiles": [
+        {
+          "stream_id": "p5_profile_5",
+          "profile_name": "E2E Asym Test 2",
+          "engine_state": "IDLE",
+          "server_state": "IDLE",
+          "elapsed_sec": 3.002611,
+          "active_conns": 0,
+          "server_active_conns": 0,
+          "attempted_cps": 0.0,
+          "succeeded_cps": 0.0,
+          "failed_cps": 0.0,
+          "completed_total": 0,
+          "failed_total": 44,
+          "resumed_total": 0,
+          "bytes_tx": 0,
+          "bytes_rx": 0,
+          "tx_bps": 0.0,
+          "rx_bps": 0.0,
+          "p50_us": 0.0,
+          "p95_us": 0.0,
+          "p99_us": 0.0,
+          "errors_total": 88,
+          "latency_us": {
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "tls_breakdown": {
+            "by_alpn": {},
+            "by_cipher": {},
+            "by_version": {}
+          }
+        }
+      ],
+      "client": {
+        "ts_ms": 1796707590473,
+        "engine_state": "IDLE",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 44,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 44,
+          "tls_handshakes_err": 44,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 7578469793792,
+          "tuple_wraps": 0,
+          "tuples_generated": 44,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 44
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 44
+          },
+          "samples": [
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+            "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "IDLE",
+            "exit_code": 0,
+            "elapsed_sec": 3.002611,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 0,
+              "attempts": 44,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 44,
+              "tls_handshakes_err": 44,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 7578469793792,
+              "tuple_wraps": 0,
+              "tuples_generated": 44,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 44
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 44
+              },
+              "samples": [
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version",
+                "error:0A00042E:SSL routines::tlsv1 alert protocol version"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.0,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6149.89,
+          "mem_free_mb": 999.67,
+          "mem_used_mb": 1764.82,
+          "mem_used_pct": 22.3,
+          "engine_pid": null,
+          "engine_pids": [],
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 43203940576,
+            "tx_bytes": 17329452076,
+            "rx_packets": 86169989,
+            "tx_packets": 33124615,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387683,
+            "tx_drop": 0,
+            "rx_bps": 1991596.55,
+            "tx_bps": 13528561.2,
+            "rx_pps": 2436.7,
+            "tx_pps": 2436.7
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796707590556,
+        "engine_state": "IDLE",
+        "active_run_id": "run-1796707585-acd74f",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 44,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 44,
+          "tls_handshakes_err": 44,
+          "tls_handshakes_ok": 0,
+          "tuple_space": 4096,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 0,
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "tls_breakdown": {
+          "by_alpn": {},
+          "by_cipher": {},
+          "by_version": {}
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 44
+          },
+          "samples": [
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol",
+            "error:0A000102:SSL routines::unsupported protocol"
+          ]
+        },
+        "by_stream": {
+          "p5_profile_5": {
+            "stream_id": "p5_profile_5",
+            "profile_name": "E2E Asym Test 2",
+            "engine_state": "IDLE",
+            "exit_code": 0,
+            "elapsed_sec": 3.102816,
+            "stats": {
+              "active_conns": 0,
+              "attempted_cps": 0,
+              "attempts": 44,
+              "bytes_rx": 0,
+              "bytes_tx": 0,
+              "failed_cps": 0,
+              "resumed_sessions": 0,
+              "rx_bytes_per_sec": 0,
+              "rx_mbps": 0,
+              "succeeded_cps": 0,
+              "tcp_connected": 44,
+              "tls_handshakes_err": 44,
+              "tls_handshakes_ok": 0,
+              "tuple_space": 4096,
+              "tuple_wraps": 0,
+              "tuples_generated": 0,
+              "tx_bytes_per_sec": 0,
+              "tx_mbps": 0,
+              "unique_4tuples": 0
+            },
+            "latency_us": {
+              "count": 0,
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "tls_breakdown": {
+              "by_alpn": {},
+              "by_cipher": {},
+              "by_version": {}
+            },
+            "errors": {
+              "by_category": {
+                "cert_verify": 0,
+                "eof_unexpected": 0,
+                "other": 0,
+                "socket_fd": 0,
+                "tcp_refused": 0,
+                "tcp_reset": 0,
+                "tcp_timeout": 0,
+                "tls_alert": 0,
+                "tls_version_cipher": 44
+              },
+              "samples": [
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol",
+                "error:0A000102:SSL routines::unsupported protocol"
+              ]
+            }
+          }
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 1.23,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6690.97,
+          "mem_free_mb": 1072.01,
+          "mem_used_mb": 1223.73,
+          "mem_used_pct": 15.46,
+          "engine_pid": null,
+          "engine_pids": [],
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 30847619299,
+            "tx_bytes": 30729755037,
+            "rx_packets": 94275567,
+            "tx_packets": 30365770,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 387681,
+            "tx_drop": 0,
+            "rx_bps": 83632.6,
+            "tx_bps": 482880.09,
+            "rx_pps": 104.09,
+            "tx_pps": 89.22
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "active_conns": 0,
+    "server_active_conns": 0,
+    "attempted_cps": 0.0,
+    "succeeded_cps": 0.0,
+    "failed_cps": 0.0,
+    "completed_total": 0,
+    "failed_total": 44,
+    "resumed_total": 0,
+    "resumption_hit_pct": 0.0,
+    "unique_4tuples": 44,
+    "bytes_tx": 0,
+    "bytes_rx": 0,
+    "tx_bps": 0.0,
+    "rx_bps": 0.0,
+    "latency_us": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "tls_breakdown": {
+      "by_tls_version": {},
+      "by_cipher": {},
+      "by_alpn": {}
+    },
+    "errors": {
+      "by_category": {
+        "cert_verify": 0,
+        "eof_unexpected": 0,
+        "other": 0,
+        "socket_fd": 0,
+        "tcp_refused": 0,
+        "tcp_reset": 0,
+        "tcp_timeout": 0,
+        "tls_alert": 0,
+        "tls_version_cipher": 88
+      },
+      "recent_openssl_errors": [
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[client] error:0A00042E:SSL routines::tlsv1 alert protocol version",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol",
+        "[server] error:0A000102:SSL routines::unsupported protocol"
+      ]
+    }
+  }
+}

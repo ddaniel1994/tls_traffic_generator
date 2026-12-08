@@ -1,0 +1,31 @@
+Start testing: Dec 08 07:24 UTC
+----------------------------------------------------------
+1/1 Testing: test_engine_unit
+1/1 Test: test_engine_unit
+Command: "/root/teamwork_projects/tls_traffic_generator/engine/build/test_engine_unit"
+Directory: /root/teamwork_projects/tls_traffic_generator/engine/build
+"test_engine_unit" start time: Dec 08 07:24 UTC
+Output:
+----------------------------------------------------------
+[PASS] test_json
+[PASS] test_ip_pool_and_tuples
+[PASS] test_histogram
+[PASS] test_capabilities (tls12=155, tls13=5, groups=35, sigalgs=13)
+[PASS] test_pki_and_validation
+[PASS] test_error_classify
+[PASS] loopback cps + unique_4tuples=50
+[PASS] loopback bulk key_update_bytes>0 (tx=1360838656, rx=1268547584)
+[PASS] loopback keepalive
+[PASS] loopback fast_rst payload_bytes=0
+[INFO] tls1.3 tickets resumed=34/40
+[PASS] loopback tls1.3 tickets resumption (34/40)
+ALL ENGINE UNIT TESTS PASSED
+<end of output>
+Test time =   2.89 sec
+----------------------------------------------------------
+Test Passed.
+"test_engine_unit" end time: Dec 08 07:24 UTC
+"test_engine_unit" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 08 07:24 UTC

@@ -1,0 +1,799 @@
+{
+  "run_id": "run-1796639009-40265f",
+  "status": "COMPLETED",
+  "started_at": 1796639009669,
+  "ended_at": 1796639010754,
+  "config": {
+    "name": "Test2a-1-TLS13-mTLS-ALPN-SNI-OCSP",
+    "allow_mismatch_negative_test": false,
+    "network": {
+      "client_interface": "enp6s18",
+      "server_interface": "enp6s18",
+      "client_cidr": "172.20.0.0/24",
+      "server_cidr": "172.21.0.0/24",
+      "server_ports": [
+        8443
+      ],
+      "tuple_distribution": "round_robin",
+      "auto_cleanup_routes": true
+    },
+    "load": {
+      "mode": "cps",
+      "worker_threads": 4,
+      "target_cps": 0,
+      "max_concurrent": 32,
+      "ramp_up_sec": 0,
+      "stop_condition": {
+        "type": "total_connections",
+        "duration_sec": 0,
+        "total_connections": 100,
+        "total_bytes": 0
+      },
+      "close_mode": "graceful_fin",
+      "payload_direction": "bidirectional",
+      "io_chunk_bytes": 4096,
+      "requests_per_conn": 1,
+      "think_time_ms": 0
+    },
+    "tls": {
+      "shared": {
+        "seclevel": 2,
+        "min_version": "TLSv1.3",
+        "max_version": "TLSv1.3",
+        "cipher_list": "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305",
+        "ciphersuites": "TLS_AES_256_GCM_SHA384",
+        "groups": "X25519:secp256r1:secp384r1",
+        "sigalgs": "ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256",
+        "client_sigalgs": "",
+        "server_cipher_preference": true,
+        "alpn": [
+          "h2"
+        ],
+        "alpn_enforce": true,
+        "resumption": {
+          "mode": "none",
+          "reuse_count": 0,
+          "ticket_lifetime_sec": 300,
+          "num_tickets": 2
+        },
+        "mtls_verify": "required",
+        "verify_hostname": true,
+        "verify_depth": 4,
+        "ocsp_stapling": {
+          "server_staple": true,
+          "client_require": true
+        },
+        "extended_master_secret": true,
+        "encrypt_then_mac": true,
+        "middlebox_compat": true,
+        "allow_renegotiation": false,
+        "key_update_bytes": 0,
+        "early_data": false,
+        "max_send_fragment": 16384,
+        "ssl_conf_cmds": []
+      },
+      "client_overrides": null,
+      "server_overrides": null,
+      "sni": {
+        "mode": "fixed",
+        "value": "tls.lab.local",
+        "list": []
+      },
+      "pki": {
+        "mode": "auto_ephemeral",
+        "key_type": "ECDSA-P256",
+        "ca_pem": "",
+        "server_cert_pem": "",
+        "server_key_pem": "",
+        "client_cert_pem": "",
+        "client_key_pem": ""
+      }
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "scale_estimate": {
+      "client_ips": 256,
+      "server_ips": 256,
+      "server_ports": 1,
+      "ip_pair_space": 65536,
+      "ephemeral_ports_per_tuple": 28232,
+      "total_tuple_space": 1850212352,
+      "estimated_ram_mb": 64.27,
+      "warnings": [],
+      "errors": []
+    },
+    "interface_resolution": {
+      "client": {
+        "requested_interface": "enp6s18",
+        "resolved_interface": "enp6s18",
+        "auto_mapped": false,
+        "operstate": "UP",
+        "ipv4_addrs": [
+          "10.204.138.16"
+        ],
+        "ipv4_cidrs": [
+          "10.204.138.16/21"
+        ]
+      },
+      "server": {
+        "requested_interface": "enp6s18",
+        "resolved_interface": "enp6s18",
+        "auto_mapped": false,
+        "operstate": "UP",
+        "ipv4_addrs": [
+          "10.204.138.54"
+        ],
+        "ipv4_cidrs": [
+          "10.204.138.54/21"
+        ]
+      }
+    },
+    "biopair": {
+      "ran": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "timeseries": [
+    {
+      "ts_ms": 1796639009676,
+      "elapsed_sec": 0.01,
+      "run_id": "run-1796639009-40265f",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 0.0,
+        "succeeded_cps": 0.0,
+        "failed_cps": 0.0,
+        "completed_total": 0,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 0,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {},
+          "by_cipher": {},
+          "by_alpn": {}
+        },
+        "errors": {
+          "by_category": {},
+          "recent_openssl_errors": []
+        }
+      },
+      "client": {
+        "ts_ms": 1796639011276,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796639009-40265f",
+        "exit_code": null,
+        "stats": {},
+        "latency_us": {},
+        "tls_breakdown": {},
+        "errors": {},
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.0,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6095.94,
+          "mem_free_mb": 622.17,
+          "mem_used_mb": 1818.77,
+          "mem_used_pct": 22.98,
+          "engine_pid": 623653,
+          "open_fds": 39,
+          "engine_rss_mb": 11.71,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 14315198349,
+            "tx_bytes": 1175545491,
+            "rx_packets": 69358914,
+            "tx_packets": 11696164,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 385397,
+            "tx_drop": 0,
+            "rx_bps": 0.0,
+            "tx_bps": 0.0,
+            "rx_pps": 0.0,
+            "tx_pps": 0.0
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796639011276,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796639009-40265f",
+        "exit_code": null,
+        "stats": {},
+        "latency_us": {},
+        "tls_breakdown": {},
+        "errors": {},
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.0,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6649.52,
+          "mem_free_mb": 1067.99,
+          "mem_used_mb": 1265.18,
+          "mem_used_pct": 15.99,
+          "engine_pid": 839732,
+          "open_fds": 1063,
+          "engine_rss_mb": 12.07,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 14702326769,
+            "tx_bytes": 1825284432,
+            "rx_packets": 72455766,
+            "tx_packets": 13902846,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 385395,
+            "tx_drop": 0,
+            "rx_bps": 0.0,
+            "tx_bps": 0.0,
+            "rx_pps": 0.0,
+            "tx_pps": 0.0
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796639010681,
+      "elapsed_sec": 1.01,
+      "run_id": "run-1796639009-40265f",
+      "state": "RUNNING",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 333.045803789395,
+        "succeeded_cps": 333.045803789395,
+        "failed_cps": 0.0,
+        "completed_total": 100,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 100,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 5704.0,
+          "p50": 48406.0,
+          "p95": 92451.0,
+          "p99": 96923.0,
+          "max": 96923.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {
+            "TLSv1.3": 100
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 100
+          },
+          "by_alpn": {
+            "h2": 100
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "recent_openssl_errors": []
+        }
+      },
+      "client": {
+        "ts_ms": 1796639011571,
+        "engine_state": "STOPPED",
+        "active_run_id": "run-1796639009-40265f",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 333.045803789395,
+          "attempts": 100,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 333.045803789395,
+          "tcp_connected": 100,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 100,
+          "tuple_space": 1850212352,
+          "tuple_wraps": 0,
+          "tuples_generated": 100,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 100
+        },
+        "latency_us": {
+          "count": 100,
+          "max": 96923,
+          "mean": 49318.14,
+          "min": 5704,
+          "p50": 48406,
+          "p95": 92451,
+          "p99": 96923
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 100
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 100
+          },
+          "by_version": {
+            "TLSv1.3": 100
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 9.28,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6105.86,
+          "mem_free_mb": 632.09,
+          "mem_used_mb": 1808.84,
+          "mem_used_pct": 22.85,
+          "engine_pid": null,
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 14315437042,
+            "tx_bytes": 1175726471,
+            "rx_packets": 69359438,
+            "tx_packets": 11696952,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 385397,
+            "tx_drop": 0,
+            "rx_bps": 1897778.45,
+            "tx_bps": 1438919.21,
+            "rx_pps": 520.77,
+            "tx_pps": 783.14
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796639012240,
+        "engine_state": "RUNNING",
+        "active_run_id": "run-1796639009-40265f",
+        "exit_code": null,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 99.9162701656012,
+          "attempts": 100,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 99.9162701656012,
+          "tcp_connected": 100,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 100,
+          "tuple_space": 256,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 100,
+          "max": 160334,
+          "mean": 62565.17,
+          "min": 13434,
+          "p50": 65535,
+          "p95": 97558,
+          "p99": 147455
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 100
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 100
+          },
+          "by_version": {
+            "TLSv1.3": 100
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 1.74,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6658.36,
+          "mem_free_mb": 1076.78,
+          "mem_used_mb": 1256.34,
+          "mem_used_pct": 15.87,
+          "engine_pid": 839732,
+          "open_fds": 1031,
+          "engine_rss_mb": 12.57,
+          "engine_threads": 5,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 14702506667,
+            "tx_bytes": 1825497122,
+            "rx_packets": 72456549,
+            "tx_packets": 13903355,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 385395,
+            "tx_drop": 0,
+            "rx_bps": 1432139.49,
+            "tx_bps": 1693191.41,
+            "rx_pps": 779.17,
+            "tx_pps": 506.51
+          }
+        }
+      }
+    },
+    {
+      "ts_ms": 1796639010749,
+      "elapsed_sec": 1.08,
+      "run_id": "run-1796639009-40265f",
+      "state": "IDLE",
+      "combined": {
+        "active_conns": 0,
+        "server_active_conns": 0,
+        "attempted_cps": 333.045803789395,
+        "succeeded_cps": 333.045803789395,
+        "failed_cps": 0.0,
+        "completed_total": 100,
+        "failed_total": 0,
+        "resumed_total": 0,
+        "resumption_hit_pct": 0.0,
+        "unique_4tuples": 100,
+        "bytes_tx": 0,
+        "bytes_rx": 0,
+        "tx_bps": 0.0,
+        "rx_bps": 0.0,
+        "latency_us": {
+          "min": 5704.0,
+          "p50": 48406.0,
+          "p95": 92451.0,
+          "p99": 96923.0,
+          "max": 96923.0
+        },
+        "tls_breakdown": {
+          "by_tls_version": {
+            "TLSv1.3": 100
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 100
+          },
+          "by_alpn": {
+            "h2": 100
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "recent_openssl_errors": []
+        }
+      },
+      "client": {
+        "ts_ms": 1796639011571,
+        "engine_state": "IDLE",
+        "active_run_id": "run-1796639009-40265f",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 333.045803789395,
+          "attempts": 100,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 333.045803789395,
+          "tcp_connected": 100,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 100,
+          "tuple_space": 1850212352,
+          "tuple_wraps": 0,
+          "tuples_generated": 100,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 100
+        },
+        "latency_us": {
+          "count": 100,
+          "max": 96923,
+          "mean": 49318.14,
+          "min": 5704,
+          "p50": 48406,
+          "p95": 92451,
+          "p99": 96923
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 100
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 100
+          },
+          "by_version": {
+            "TLSv1.3": 100
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 0.0,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6105.86,
+          "mem_free_mb": 632.09,
+          "mem_used_mb": 1808.84,
+          "mem_used_pct": 22.85,
+          "engine_pid": null,
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 14315437655,
+            "tx_bytes": 1175728592,
+            "rx_packets": 69359444,
+            "tx_packets": 11696958,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 385397,
+            "tx_drop": 0,
+            "rx_bps": 1208736.27,
+            "tx_bps": 4182266.93,
+            "rx_pps": 1478.88,
+            "tx_pps": 1478.88
+          }
+        }
+      },
+      "server": {
+        "ts_ms": 1796639012340,
+        "engine_state": "IDLE",
+        "active_run_id": "run-1796639009-40265f",
+        "exit_code": 0,
+        "stats": {
+          "active_conns": 0,
+          "attempted_cps": 0,
+          "attempts": 100,
+          "bytes_rx": 0,
+          "bytes_tx": 0,
+          "failed_cps": 0,
+          "resumed_sessions": 0,
+          "rx_bytes_per_sec": 0,
+          "rx_mbps": 0,
+          "succeeded_cps": 0,
+          "tcp_connected": 100,
+          "tls_handshakes_err": 0,
+          "tls_handshakes_ok": 100,
+          "tuple_space": 256,
+          "tuple_wraps": 0,
+          "tuples_generated": 0,
+          "tx_bytes_per_sec": 0,
+          "tx_mbps": 0,
+          "unique_4tuples": 0
+        },
+        "latency_us": {
+          "count": 100,
+          "max": 160334,
+          "mean": 62565.17,
+          "min": 13434,
+          "p50": 65535,
+          "p95": 97558,
+          "p99": 147455
+        },
+        "tls_breakdown": {
+          "by_alpn": {
+            "h2": 100
+          },
+          "by_cipher": {
+            "TLS_AES_256_GCM_SHA384": 100
+          },
+          "by_version": {
+            "TLSv1.3": 100
+          }
+        },
+        "errors": {
+          "by_category": {
+            "cert_verify": 0,
+            "eof_unexpected": 0,
+            "other": 0,
+            "socket_fd": 0,
+            "tcp_refused": 0,
+            "tcp_reset": 0,
+            "tcp_timeout": 0,
+            "tls_alert": 0,
+            "tls_version_cipher": 0
+          },
+          "samples": []
+        },
+        "recent_stderr": [],
+        "vm_health": {
+          "cpu_pct": 1.25,
+          "cpu_count": 12,
+          "mem_total_mb": 7914.7,
+          "mem_avail_mb": 6663.61,
+          "mem_free_mb": 1082.21,
+          "mem_used_mb": 1251.09,
+          "mem_used_pct": 15.81,
+          "engine_pid": null,
+          "open_fds": 0,
+          "engine_rss_mb": 0.0,
+          "engine_threads": 0,
+          "conntrack": {
+            "loaded": false,
+            "count": null,
+            "max": null
+          },
+          "nic": {
+            "rx_bytes": 14702507280,
+            "tx_bytes": 1825499246,
+            "rx_packets": 72456555,
+            "tx_packets": 13903361,
+            "rx_errs": 0,
+            "tx_errs": 0,
+            "rx_drop": 385395,
+            "tx_drop": 0,
+            "rx_bps": 72823.47,
+            "tx_bps": 252327.98,
+            "rx_pps": 89.1,
+            "tx_pps": 89.1
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "active_conns": 0,
+    "server_active_conns": 0,
+    "attempted_cps": 333.045803789395,
+    "succeeded_cps": 333.045803789395,
+    "failed_cps": 0.0,
+    "completed_total": 100,
+    "failed_total": 0,
+    "resumed_total": 0,
+    "resumption_hit_pct": 0.0,
+    "unique_4tuples": 100,
+    "bytes_tx": 0,
+    "bytes_rx": 0,
+    "tx_bps": 0.0,
+    "rx_bps": 0.0,
+    "latency_us": {
+      "min": 5704.0,
+      "p50": 48406.0,
+      "p95": 92451.0,
+      "p99": 96923.0,
+      "max": 96923.0
+    },
+    "tls_breakdown": {
+      "by_tls_version": {
+        "TLSv1.3": 100
+      },
+      "by_cipher": {
+        "TLS_AES_256_GCM_SHA384": 100
+      },
+      "by_alpn": {
+        "h2": 100
+      }
+    },
+    "errors": {
+      "by_category": {
+        "cert_verify": 0,
+        "eof_unexpected": 0,
+        "other": 0,
+        "socket_fd": 0,
+        "tcp_refused": 0,
+        "tcp_reset": 0,
+        "tcp_timeout": 0,
+        "tls_alert": 0,
+        "tls_version_cipher": 0
+      },
+      "recent_openssl_errors": []
+    }
+  }
+}
